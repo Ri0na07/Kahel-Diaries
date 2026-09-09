@@ -5,7 +5,9 @@
   --cream:       #F0E9D4;
   --olive:       #6A6915;
 }
+
 * { margin:0; padding:0; box-sizing:border-box; }
+
 body {
   font-family: 'Patrick Hand', cursive;
   background: linear-gradient(135deg, var(--cream) 0%, #fff2e0 100%);
@@ -14,11 +16,69 @@ body {
   overflow-x: hidden;
   padding-bottom: 3rem;
 }
+
 h1, h2, .title-font {
   font-family: 'Dancing Script', cursive;
 }
 
-/* === Falling Orange Transition === */
+/* 🍊 COVER PAGE */
+.cover-page {
+  position: fixed;
+  inset: 0;
+  background: linear-gradient(135deg, #fff3d0 0%, #ffd89b 50%, #ffb347 100%);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 500;
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.cover-page.fade-out {
+  opacity: 0;
+  transform: scale(1.05);
+  pointer-events: none;
+}
+.cover-content {
+  text-align: center;
+  padding: 2rem;
+}
+.cover-orange {
+  font-size: 5rem;
+  margin-bottom: 1rem;
+  animation: bounce 2s infinite ease-in-out;
+}
+@keyframes bounce {
+  0%,100% { transform: translateY(0); }
+  50% { transform: translateY(-15px); }
+}
+.cover-title {
+  font-size: 4rem;
+  color: var(--orange-deep);
+  text-shadow: 3px 3px 6px rgba(229,93,9,0.25);
+  margin-bottom: 0.5rem;
+}
+.cover-subtitle {
+  font-size: 1.3rem;
+  color: var(--olive);
+  margin-bottom: 2.5rem;
+}
+.enter-btn {
+  background: linear-gradient(90deg, var(--yellow), var(--orange-mid), var(--orange-deep));
+  color: white;
+  border: none;
+  padding: 1.1rem 3rem;
+  border-radius: 50px;
+  font-size: 1.4rem;
+  font-family: 'Dancing Script', cursive;
+  cursor: pointer;
+  box-shadow: 0 5px 18px rgba(229,93,9,0.4);
+  transition: all 0.3s ease;
+}
+.enter-btn:hover {
+  transform: scale(1.08);
+  box-shadow: 0 8px 25px rgba(229,93,9,0.5);
+}
+
+/* === Falling Orange Animation === */
 .orange-fall {
   position: fixed;
   width: 60px; height: 60px;
@@ -27,6 +87,7 @@ h1, h2, .title-font {
   z-index: 200;
   animation: fall 1.2s ease-in forwards;
   opacity: 0.9;
+  pointer-events: none;
 }
 @keyframes fall {
   0% { transform: translateY(-100px) rotate(0deg); opacity:1; }
@@ -45,7 +106,10 @@ header h1 {
 }
 header p {
   color: var(--olive);
-  font-size: 1.2rem;
+  font-size: 1.15rem;
+  line-height: 1.6;
+  max-width: 700px;
+  margin: 0 auto;
 }
 
 /* === Add New Entry Button === */
@@ -70,7 +134,7 @@ header p {
   box-shadow: 0 6px 18px rgba(229,93,9,0.45);
 }
 
-/* === Entries Grid === */
+/* === Entries Grid — All in Orange Fruit Shapes === */
 .entries-container {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
@@ -82,7 +146,7 @@ header p {
 .orange-pad {
   aspect-ratio: 4/3;
   background: radial-gradient(ellipse at center, #ffc15e 0%, var(--orange-mid) 50%, var(--orange-deep) 100%);
-  border-radius: 45%;
+  border-radius: 45%; /* Fruit shape */
   position: relative;
   cursor: pointer;
   transition: transform 0.3s ease, box-shadow 0.3s ease;
@@ -208,7 +272,7 @@ textarea {
 }
 textarea:focus { outline: none; border-color: var(--orange-mid); }
 
-/* === CUSTOM ORANGE EMOJI BAR === */
+/* === Emoji Bar === */
 .emoji-bar {
   display: flex;
   flex-wrap: wrap;
@@ -220,8 +284,7 @@ textarea:focus { outline: none; border-color: var(--orange-mid); }
   justify-content: center;
 }
 .orange-emoji-btn {
-  width: 50px;
-  height: 50px;
+  width: 50px; height: 50px;
   border-radius: 50%;
   border: none;
   background: linear-gradient(145deg, #ffb74d, #f97c23, #dd5200);
@@ -232,7 +295,6 @@ textarea:focus { outline: none; border-color: var(--orange-mid); }
   justify-content: center;
   box-shadow: 0 3px 8px rgba(221,82,0,0.35);
   transition: all 0.25s ease;
-  position: relative;
 }
 .orange-emoji-btn:hover {
   transform: scale(1.15) rotate(-5deg);
@@ -258,7 +320,7 @@ textarea:focus { outline: none; border-color: var(--orange-mid); }
 .btn-secondary { background: var(--olive); }
 .btn-danger { background: #c84a00; }
 
-/* === Photo Gallery — Orange Basket with Oval Frames === */
+/* === Photo Gallery — Orange Basket === */
 .gallery-section {
   max-width: 900px;
   margin: 4rem auto 2rem;
@@ -324,4 +386,11 @@ footer {
   padding: 2rem;
   color: var(--olive);
   font-size: 1rem;
+}
+
+/* Responsive */
+@media(max-width: 600px) {
+  .cover-title { font-size: 2.5rem; }
+  header h1 { font-size: 2rem; }
+  .entries-container { grid-template-columns: 1fr; }
 }
