@@ -1,3 +1,13 @@
+// === COVER PAGE ===
+function enterDiary() {
+  document.getElementById('coverPage').classList.add('fade-out');
+  setTimeout(() => {
+    document.getElementById('coverPage').style.display = 'none';
+    document.getElementById('mainContent').style.display = 'block';
+    createFallingOranges(6);
+  }, 600);
+}
+
 // === Diary Storage ===
 let entries = JSON.parse(localStorage.getItem('orangeDiaryEntries') || '[]');
 let editingIndex = -1;
@@ -8,7 +18,7 @@ function formatDate(dateObj) {
   return dateObj.toLocaleDateString('en-US', opts);
 }
 
-// === Render All Entries ===
+// === Render All Entries in Orange Fruit Shapes ===
 function renderEntries() {
   const container = document.getElementById('entriesContainer');
   container.innerHTML = '';
@@ -51,13 +61,11 @@ function saveEntry() {
   const title = document.getElementById('entryTitle').value.trim() || '🍊 Untitled';
   const text = document.getElementById('diaryText').value;
   const dateStr = document.getElementById('entryDate').textContent.replace('📅 ', '');
-
   if(editingIndex === -1) {
     entries.unshift({ title, text, date: dateStr });
   } else {
     entries[editingIndex] = { title, text, date: dateStr };
   }
-
   localStorage.setItem('orangeDiaryEntries', JSON.stringify(entries));
   renderEntries();
   closeModal('diaryBackdrop');
@@ -80,7 +88,7 @@ function closeModal(id) {
   document.getElementById(id).classList.remove('show');
 }
 
-// === 🧡 ORANGE EMOJI BUTTON CLICK ===
+// === Emoji Button Click ===
 document.querySelectorAll('.orange-emoji-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const emoji = btn.dataset.emoji;
@@ -90,12 +98,12 @@ document.querySelectorAll('.orange-emoji-btn').forEach(btn => {
   });
 });
 
-// === Click backdrop to close ===
-document.getElementById('diaryBackdrop').addEventListener('click',e=>{
-  if(e.target.id==='diaryBackdrop') closeModal('diaryBackdrop');
+// === Click Backdrop to Close ===
+document.getElementById('diaryBackdrop').addEventListener('click', e => {
+  if(e.target.id === 'diaryBackdrop') closeModal('diaryBackdrop');
 });
-document.getElementById('photoBackdrop').addEventListener('click',e=>{
-  if(e.target.id==='photoBackdrop') closeModal('photoBackdrop');
+document.getElementById('photoBackdrop').addEventListener('click', e => {
+  if(e.target.id === 'photoBackdrop') closeModal('photoBackdrop');
 });
 
 // === Photo Gallery Logic ===
@@ -103,14 +111,13 @@ const photoInput = document.getElementById('photoInput');
 const basket = document.getElementById('photoBasket');
 const addBtn = basket.querySelector('.add-photo-btn');
 let savedPhotos = JSON.parse(localStorage.getItem('orangePhotos') || '[]');
-
 savedPhotos.forEach(src => addPhotoToBasket(src));
 
-photoInput.addEventListener('change', e=>{
+photoInput.addEventListener('change', e => {
   const file = e.target.files[0];
   if(!file) return;
   const reader = new FileReader();
-  reader.onload = function(ev){
+  reader.onload = function(ev) {
     const src = ev.target.result;
     savedPhotos.push(src);
     localStorage.setItem('orangePhotos', JSON.stringify(savedPhotos));
@@ -118,13 +125,14 @@ photoInput.addEventListener('change', e=>{
   };
   reader.readAsDataURL(file);
 });
-addBtn.addEventListener('click', ()=>photoInput.click());
+
+addBtn.addEventListener('click', () => photoInput.click());
 
 function addPhotoToBasket(src) {
   const wrap = document.createElement('div');
   wrap.className = 'orange-photo';
   wrap.innerHTML = `<img src="${src}" alt="Memory">`;
-  wrap.onclick = ()=>{
+  wrap.onclick = () => {
     document.getElementById('previewImg').src = src;
     createFallingOranges(4);
     document.getElementById('photoBackdrop').classList.add('show');
@@ -132,5 +140,5 @@ function addPhotoToBasket(src) {
   basket.insertBefore(wrap, addBtn);
 }
 
-// === Load entries on start ===
+// === Load Entries on Start ===
 renderEntries();
