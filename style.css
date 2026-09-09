@@ -1,1 +1,327 @@
+:root {
+  --orange-deep: #E55D09;
+  --orange-mid:  #FA7D2A;
+  --yellow:      #F8C93C;
+  --cream:       #F0E9D4;
+  --olive:       #6A6915;
+}
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family: 'Patrick Hand', cursive;
+  background: linear-gradient(135deg, var(--cream) 0%, #fff2e0 100%);
+  min-height: 100vh;
+  position: relative;
+  overflow-x: hidden;
+  padding-bottom: 3rem;
+}
+h1, h2, .title-font {
+  font-family: 'Dancing Script', cursive;
+}
 
+/* === Falling Orange Transition === */
+.orange-fall {
+  position: fixed;
+  width: 60px; height: 60px;
+  background: radial-gradient(circle, var(--yellow) 0%, var(--orange-mid) 60%, var(--orange-deep) 100%);
+  border-radius: 50%;
+  z-index: 200;
+  animation: fall 1.2s ease-in forwards;
+  opacity: 0.9;
+}
+@keyframes fall {
+  0% { transform: translateY(-100px) rotate(0deg); opacity:1; }
+  100% { transform: translateY(120vh) rotate(360deg); opacity:0; }
+}
+
+/* === Header === */
+header {
+  text-align: center;
+  padding: 2rem 1rem;
+}
+header h1 {
+  font-size: 3rem;
+  color: var(--orange-deep);
+  text-shadow: 2px 2px 4px rgba(229,93,9,0.2);
+}
+header p {
+  color: var(--olive);
+  font-size: 1.2rem;
+}
+
+/* === Add New Entry Button === */
+.add-entry-area {
+  text-align: center;
+  margin: 1rem 0 2rem;
+}
+.add-entry-btn {
+  background: linear-gradient(90deg, var(--yellow), var(--orange-mid), var(--orange-deep));
+  color: white;
+  border: none;
+  padding: 0.9rem 2rem;
+  border-radius: 50px;
+  font-size: 1.2rem;
+  font-family: 'Dancing Script', cursive;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(229,93,9,0.35);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.add-entry-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 6px 18px rgba(229,93,9,0.45);
+}
+
+/* === Entries Grid === */
+.entries-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+  padding: 1rem;
+}
+.orange-pad {
+  aspect-ratio: 4/3;
+  background: radial-gradient(ellipse at center, #ffc15e 0%, var(--orange-mid) 50%, var(--orange-deep) 100%);
+  border-radius: 45%;
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 6px 15px rgba(229,93,9,0.3);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 1.2rem;
+  overflow: hidden;
+}
+.orange-pad:hover {
+  transform: scale(1.05);
+  box-shadow: 0 10px 25px rgba(229,93,9,0.4);
+}
+.pad-label {
+  background: rgba(255,255,255,0.9);
+  padding: 0.3rem 1rem;
+  border-radius: 4px;
+  color: var(--orange-deep);
+  font-weight: bold;
+  font-size: 1.1rem;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  z-index: 1;
+  margin-bottom: 0.4rem;
+  max-width: 90%;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.pad-date {
+  font-size: 0.9rem;
+  color: white;
+  background: rgba(106,105,21,0.8);
+  padding: 0.2rem 0.8rem;
+  border-radius: 20px;
+  z-index: 1;
+}
+.pad-preview {
+  font-size: 0.95rem;
+  color: white;
+  margin-top: 0.5rem;
+  text-align: center;
+  max-width: 90%;
+  overflow: hidden;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  z-index: 1;
+}
+
+/* === Frosted Glass Modal === */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.35);
+  backdrop-filter: blur(8px);
+  z-index: 90;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+.modal-backdrop.show { display: flex; }
+.frosted-modal {
+  background: rgba(255,255,255,0.65);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-radius: 20px;
+  border: 3px solid transparent;
+  border-image: linear-gradient(90deg, var(--yellow), var(--orange-mid), var(--orange-deep)) 1;
+  box-shadow: 0 8px 32px rgba(229,93,9,0.2);
+  width: 100%;
+  max-width: 600px;
+  max-height: 85vh;
+  overflow-y: auto;
+  padding: 2rem;
+  position: relative;
+}
+.close-btn {
+  position: absolute;
+  top: 1rem; right: 1.2rem;
+  font-size: 1.5rem;
+  color: var(--orange-deep);
+  cursor: pointer;
+  border: none; background: none;
+}
+.frosted-modal h2 {
+  color: var(--orange-deep);
+  margin-bottom: 0.5rem;
+  padding-right: 2rem;
+}
+.modal-date {
+  color: var(--olive);
+  font-size: 1rem;
+  margin-bottom: 1rem;
+}
+.diary-title {
+  width: 100%;
+  border: 2px solid var(--yellow);
+  border-radius: 10px;
+  padding: 0.8rem 1rem;
+  font-size: 1.2rem;
+  font-family: 'Dancing Script', cursive;
+  color: var(--orange-deep);
+  margin-bottom: 1rem;
+  background: rgba(255,255,255,0.7);
+}
+.diary-title:focus { outline: none; border-color: var(--orange-mid); }
+textarea {
+  width: 100%;
+  min-height: 200px;
+  border: 2px solid var(--yellow);
+  border-radius: 12px;
+  padding: 1rem;
+  font-size: 1.1rem;
+  font-family: 'Patrick Hand', cursive;
+  background: rgba(255,255,255,0.7);
+  color: #333;
+  resize: vertical;
+  margin-bottom: 1rem;
+  line-height: 1.6;
+}
+textarea:focus { outline: none; border-color: var(--orange-mid); }
+
+/* === CUSTOM ORANGE EMOJI BAR === */
+.emoji-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+  padding: 0.8rem;
+  background: rgba(248,201,60,0.25);
+  border-radius: 15px;
+  justify-content: center;
+}
+.orange-emoji-btn {
+  width: 50px;
+  height: 50px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(145deg, #ffb74d, #f97c23, #dd5200);
+  cursor: pointer;
+  font-size: 1.6rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 3px 8px rgba(221,82,0,0.35);
+  transition: all 0.25s ease;
+  position: relative;
+}
+.orange-emoji-btn:hover {
+  transform: scale(1.15) rotate(-5deg);
+  box-shadow: 0 5px 15px rgba(221,82,0,0.5);
+}
+.orange-emoji-btn span {
+  filter: drop-shadow(0 1px 1px rgba(0,0,0,0.15));
+}
+
+.btn-group { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.btn {
+  background: linear-gradient(90deg, var(--orange-mid), var(--orange-deep));
+  color: white;
+  border: none;
+  padding: 0.7rem 1.5rem;
+  border-radius: 25px;
+  font-size: 1rem;
+  cursor: pointer;
+  font-family: 'Patrick Hand', cursive;
+  transition: opacity 0.2s;
+}
+.btn:hover { opacity: 0.9; }
+.btn-secondary { background: var(--olive); }
+.btn-danger { background: #c84a00; }
+
+/* === Photo Gallery — Orange Basket with Oval Frames === */
+.gallery-section {
+  max-width: 900px;
+  margin: 4rem auto 2rem;
+  padding: 0 1rem;
+}
+.gallery-section h2 {
+  text-align: center;
+  color: var(--orange-deep);
+  margin-bottom: 1.5rem;
+}
+.orange-basket {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  justify-content: center;
+  padding: 2.5rem;
+  background: radial-gradient(circle at bottom, var(--yellow) 0%, transparent 70%);
+  border-radius: 30px;
+  border-bottom: 6px solid var(--olive);
+}
+.orange-photo {
+  width: 110px; height: 150px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--yellow), var(--orange-mid));
+  padding: 6px;
+  cursor: pointer;
+  transition: transform 0.3s;
+  overflow: hidden;
+}
+.orange-photo:hover { transform: scale(1.08); }
+.orange-photo img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  border-radius: 50%;
+}
+.add-photo-btn {
+  width: 110px; height: 150px;
+  border-radius: 50%;
+  border: 3px dashed var(--orange-mid);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--orange-deep);
+  font-size: 2.2rem;
+  cursor: pointer;
+  background: rgba(255,255,255,0.5);
+}
+.photo-view-modal {
+  max-width: 500px;
+  padding: 1.5rem;
+  text-align: center;
+}
+.photo-view-modal img {
+  max-width: 100%;
+  border-radius: 12px;
+  border: 6px solid var(--orange-mid);
+}
+#photoInput { display: none; }
+
+/* === Footer === */
+footer {
+  text-align: center;
+  padding: 2rem;
+  color: var(--olive);
+  font-size: 1rem;
+}
